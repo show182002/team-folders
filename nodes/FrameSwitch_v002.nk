@@ -1,0 +1,45 @@
+set cut_paste_input [stack 0]
+version 17.0 v1
+Group {
+ inputs 2
+ name FrameSwitch1
+ tile_color 0x66ccffff
+ label "frames → 1\n\[value frames]"
+ selected true
+ xpos 0
+ ypos 0
+ onCreate "g = nuke.thisNode()\ntoks = g\['frames'\].value().replace(',',' ').replace(';',' ').split()\nparts = \['frame==%d' % int(t.strip()) for t in toks if t.strip().lstrip('-').isdigit()\]\nexpr = ' || '.join(parts) if parts else '0'\nwith g:\n    s = nuke.toNode('Switch_frame')\n    if s is not None:\n        s\['which'\].setExpression(expr)"
+ knobChanged "if nuke.thisKnob().name() == 'frames':\n    g = nuke.thisNode()\n    toks = g\['frames'\].value().replace(',',' ').replace(';',' ').split()\n    parts = \['frame==%d' % int(t.strip()) for t in toks if t.strip().lstrip('-').isdigit()\]\n    expr = ' || '.join(parts) if parts else '0'\n    with g:\n        s = nuke.toNode('Switch_frame')\n        if s is not None:\n            s\['which'\].setExpression(expr)"
+ addUserKnob {20 User l FrameSwitch}
+ addUserKnob {1 frames l "frames" t "空格或逗號分隔，例如：1001 1002 1003 1010"}
+ frames "1001 1002 1003 1010"
+ addUserKnob {26 tip l "" +STARTLINE T "呢幾格 frame → Switch = 1（input1）\n其他 frame → Switch = 0（input0）\n改 frames 會自動 rebuild expression，scrub 會跳"}
+}
+ Input {
+  inputs 0
+  name which0
+  label "其他 frame"
+  xpos 0
+  ypos -100
+ }
+ Input {
+  inputs 0
+  name which1
+  label "指定 frame"
+  xpos 150
+  ypos -100
+  number 1
+ }
+ Switch {
+  inputs 2
+  which {{frame==1001 || frame==1002 || frame==1003 || frame==1010}}
+  name Switch_frame
+  xpos 0
+  ypos 0
+ }
+ Output {
+  name Output1
+  xpos 0
+  ypos 100
+ }
+end_group

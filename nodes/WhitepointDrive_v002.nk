@@ -1,0 +1,36 @@
+set cut_paste_input [stack 0]
+version 17.0 v1
+push $cut_paste_input
+NoOp {
+ inputs 0
+ name WhitepointDrive
+ label "whitepoint\nbase + wiggle"
+ xpos -6400
+ ypos 5684
+ addUserKnob {20 User l Controls}
+ addUserKnob {7 base_whitepoint l "base whitepoint"}
+ base_whitepoint {{curve x1085 6 x1089 3.05 x1092 3.05 x1096 1}}
+ addUserKnob {26 "" l ""}
+ addUserKnob {6 wiggle_enable l enable +STARTLINE}
+ wiggle_enable true
+ addUserKnob {7 range_min l "range min" R 0 10}
+ range_min 0.8
+ addUserKnob {7 range_max l "range max" R 0 10}
+ range_max 1.2
+ addUserKnob {7 flicker_mult l "閃動倍率" R 0 5}
+ flicker_mult 1
+ addUserKnob {7 speed l "時間 / speed" R 0.01 30}
+ speed 6
+ addUserKnob {7 seed l seed R 0 999}
+ seed 17
+ addUserKnob {26 "" l ""}
+ addUserKnob {7 whitepoint_out l "→ Grade whitepoint"}
+ whitepoint_out {{"base_whitepoint * (wiggle_enable ? ((range_min+(range_max-range_min)*((1+sin(frame*speed*0.37+seed)+0.55*sin(frame*speed*1.13+seed*2.1)+0.3*sin(frame*speed*2.7+seed*0.7))/2/1.85)*flicker_mult + (1-flicker_mult)*((range_min+range_max)/2)) / ((range_min+range_max)/2)) : 1)"}}
+}
+Grade {
+ whitepoint {{WhitepointDrive.whitepoint_out}}
+ name Grade9
+ selected true
+ xpos -6220
+ ypos 5684
+}

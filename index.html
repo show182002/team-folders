@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>F</title>
+  <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="%23313B3D"/><path d="M10 7.5h13.2a1.6 1.6 0 0 1 0 3.2H13.4v4.1h8.1a1.6 1.6 0 0 1 0 3.2h-8.1V24.5a1.6 1.6 0 1 1-3.2 0V9.1c0-.9.7-1.6 1.6-1.6Z" fill="%23FEFFFF"/></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #15191A;
+      --panel: #313B3D;
+      --panel-2: #3A4446;
+      --text: #FEFFFF;
+      --muted: #A8B2B3;
+      --accent: #EB7E3E;
+      --accent-hover: #F08A4C;
+      --line: rgba(254,255,255,0.08);
+      --danger: #E57373;
+      --ok: #9BE7B5;
+      --shadow: 0 16px 40px rgba(0,0,0,0.35);
+      --radius: 16px;
+      --font: "Noto Sans TC", "Noto Sans CJK TC", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--font); }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+
+    /* Logo */
+    .mark { display: block; }
+    .mark svg { display: block; }
+
+    /* Login */
+    #gate {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 40px 32px 32px;
+      box-shadow: var(--shadow);
+    }
+    .login-card .mark { margin: 0 auto 22px; width: 56px; height: 56px; }
+    .login-lead {
+      margin: 0 0 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+    label.field {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    input[type="password"], input[type="text"] {
+      width: 100%;
+      height: 46px;
+      border: 1px solid var(--line);
+      background: #2A3335;
+      color: var(--text);
+      border-radius: 12px;
+      padding: 0 14px;
+      font-size: 15px;
+      outline: none;
+    }
+    input[type="password"]:focus, input[type="text"]:focus {
+      border-color: rgba(235,126,62,0.7);
+    }
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+      user-select: none;
+    }
+    .remember input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .primary {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .primary:hover { background: var(--accent-hover); }
+    .error { min-height: 22px; margin: 12px 0 0; color: var(--danger); font-size: 13px; text-align: center; }
+
+    /* App shell */
+    #app { height: 100%; display: flex; }
+    .sidebar {
+      width: 260px;
+      flex: 0 0 260px;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      padding: 18px 12px 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 18px;
+    }
+    .brand .mark { width: 32px; height: 32px; }
+    .nav { flex: 1; overflow: auto; }
+    .group {
+      margin: 14px 8px 6px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: none;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .nav-item:hover { background: rgba(254,255,255,0.04); }
+    .nav-item.active { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--accent); }
+    .nav-item .tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .nav-foot { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; }
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+    }
+    .main-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 28px 36px 8px;
+    }
+    .main-top h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .lead { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+    .crumbs { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+    .crumbs button { border: 0; background: none; color: var(--muted); padding: 0; font-size: 13px; }
+    .crumbs button:hover { color: var(--text); }
+    .logout {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      border-radius: 10px;
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+    }
+    .logout:hover { background: var(--panel); }
+    .content { padding: 16px 36px 40px; overflow: auto; }
+
+    .card-list { display: flex; flex-direction: column; gap: 10px; }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      text-decoration: none;
+    }
+    .row.buttony { width: 100%; text-align: left; color: var(--text); font-size: inherit; }
+    .row:hover { background: var(--panel-2); }
+    .row .body { flex: 1; min-width: 0; }
+    .row .name { font-size: 16px; font-weight: 600; }
+    .row .note { margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .btn {
+      flex: 0 0 auto;
+      height: 36px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--text);
+    }
+    .btn.ghost:hover { background: #2A3335; }
+    .row-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .soon .btn { display: none; }
+    .badge {
+      font-size: 11px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .form-panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .node-heading { margin: 18px 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .node-heading:first-child { margin-top: 0; }
+    .node-body, .node-steps { margin: 0; font-size: 14px; line-height: 1.7; }
+    .node-steps { padding-left: 18px; }
+    .copy-btn { margin-top: 18px; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .form-status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px; }
+    .form-status.ok { color: var(--ok); }
+    .form-status.bad { color: var(--danger); }
+    .node-source {
+      margin: 16px 0 0;
+      max-height: 280px;
+      overflow: auto;
+      background: #1A2224;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      color: #D5DCDE;
+    }
+
+    @media (max-width: 800px) {
+      #app { flex-direction: column; }
+      .sidebar { width: 100%; flex: none; border-right: 0; border-bottom: 1px solid var(--line); max-height: 42vh; }
+      .main-top, .content { padding-left: 20px; padding-right: 20px; }
+      .main-top h1 { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="logo-f" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M10 6.6h13.4c.95 0 1.7.75 1.7 1.7s-.75 1.7-1.7 1.7H13.4v4.15h8.3c.95 0 1.7.75 1.7 1.7s-.75 1.7-1.7 1.7h-8.3V25.4c0 .95-.75 1.7-1.7 1.7s-1.7-.75-1.7-1.7V8.3c0-.95.75-1.7 1.7-1.7Z"/>
+    </symbol>
+  </svg>
+
+  <section class="gate" id="gate">
+    <div class="login-card">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="56" height="56"><use href="#logo-f" fill="#FEFFFF"></use></svg>
+      </span>
+      <p class="login-lead">屋企人同朋友先入</p>
+      <form id="login-form">
+        <label class="field" for="password">密碼</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+        <label class="remember" for="remember-me">
+          <input type="checkbox" id="remember-me" name="remember-me">
+          記住我
+        </label>
+        <button type="submit" class="primary">進入</button>
+        <div class="error" id="login-error"></div>
+      </form>
+    </div>
+  </section>
+
+  <div id="app" class="hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="32" height="32"><use href="#logo-f" fill="#FEFFFF"></use></svg>
+        </span>
+      </div>
+      <nav class="nav" id="sidebar-nav"></nav>
+      <div class="nav-foot">
+        <button type="button" class="nav-item" data-go="skills" id="nav-skills">技能一覽</button>
+      </div>
+    </aside>
+    <section class="main">
+      <div class="main-top">
+        <div>
+          <h1 id="title"></h1>
+          <div class="crumbs" id="crumbs"></div>
+          <p class="lead" id="lead"></p>
+        </div>
+        <button type="button" class="logout" id="logout">登出</button>
+      </div>
+      <div class="content">
+        <div class="card-list" id="list"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PASSWORD = "12345";
+    const DRIVE = "https://drive.google.com/drive/folders/";
+
+    const NAV = [
+      { group: "個人" },
+      { id: "game", name: "Game" },
+      { id: "music", name: "音樂" },
+      { id: "teaching", name: "女兒教學" },
+      { id: "health", name: "Health" },
+      { id: "finance", name: "Finance" },
+      { group: "工作" },
+      { id: "houdini", name: "Houdini" },
+      { id: "nuke", name: "Nuke" },
+      { id: "scene_gen", name: "Scene_Gen" },
+      { id: "gen", name: "Gen", tag: "待開" },
+      { id: "code", name: "Code" },
+      { id: "schedule", name: "行程" },
+      { id: "tools", name: "_Tools" },
+      { id: "tvc", name: "TVC 充電器" }
+    ];
+
+    const nukeNodes = [
+      {
+        id: "shuffle-to-layer",
+        name: "ShuffleToLayer",
+        version: "v005",
+        file: "nodes/ShuffleToLayer_v005.nk",
+        copyLabel: "複製去 Nuke",
+        copyOk: "已複製，可以去 Nuke 貼上。",
+        note: "將 A 輸入嘅 rgba，寫入 B 主 stream 嘅一個新 layer。",
+        about: "將 A 輸入嘅 rgba，寫入 B 主 stream 嘅一個新 layer。Layer 名跟呢個 Group 嘅 node 名，例如 ShuffleToLayer1.red / green / blue / alpha。",
+        steps: [
+          "Paste 入 Nuke。",
+          "B 駁主畫面，A 駁想抄入去嘅 rgba。",
+          "兩個掣：「只加 channel」淨係喺 B 加新 layer；「加 channel + 生 Shuffle」加完之後喺 Group 下面自動生一個 Shuffle，將呢個 layer 拆返做 rgba。",
+          "生出嚟嘅 Shuffle 由 Nuke 自動起名，唔會覆寫現有 node；對應嘅 layer 名寫喺 Shuffle 嘅 label。"
+        ],
+        warnings: [
+          "為 Nuke 17 寫。",
+          "唔好喺 script 度寫死 Shuffle 嘅 node 名，以免覆寫現有 node。"
+        ]
+      },
+      {
+        id: "frame-switch",
+        name: "FrameSwitch",
+        version: "v002",
+        file: "nodes/FrameSwitch_v002.nk",
+        copyLabel: "複製去 Nuke",
+        copyOk: "已複製，可以去 Nuke 貼上。",
+        note: "指定 frame 走 input1，其他 frame 走 input0。",
+        about: "Group 入面有一個 Switch。你喺 frames 欄打一排 frame number，timeline 行到呢幾格就自動走 input1，其他格走 input0。",
+        steps: [
+          "Paste 入 Nuke。",
+          "Input0（其他 frame）駁平常畫面；Input1（指定 frame）駁要喺嗰幾格先出現嘅畫面。",
+          "喺 properties 嘅 frames 打例如：1001 1002 1003 1010。空格或逗號都可以。",
+          "改 frames 會自動 rebuild expression，唔使撳掣。scrub timeline 會即時跳。"
+        ],
+        warnings: [
+          "用 TCL expression（frame==1001 || frame==1002 ...），唔係 Python。",
+          "v001 嗰版唔 work（從未轉到 0），請用呢個 v002。"
+        ]
+      },
+      {
+        id: "whitepoint-drive",
+        name: "WhitepointDrive",
+        version: "v002",
+        file: "nodes/WhitepointDrive_v002.nk",
+        copyLabel: "複製去 Nuke",
+        copyOk: "已複製，可以去 Nuke 貼上。",
+        note: "用 NoOp 抽出 Grade whitepoint，再用 base + wiggle drive。",
+        about: "一個 NoOp（名 WhitepointDrive）抽出 Grade 嘅 whitepoint，用 base 曲線再加 wiggle 去 drive。有 range、閃動倍率、速度同 seed。",
+        steps: [
+          "Paste 入 Nuke。入面有 WhitepointDrive，同埋一個示範 Grade9（whitepoint 已經 link 住 WhitepointDrive.whitepoint_out）。",
+          "如果 script 已經有自己嘅 Grade，只 paste WhitepointDrive，然後將嗰個 Grade 嘅 whitepoint link 去 WhitepointDrive.whitepoint_out。",
+          "可調參數：base_whitepoint、wiggle enable、range min / range max、閃動倍率、時間 / speed、seed。"
+        ],
+        warnings: [
+          "而家包住嘅 base_whitepoint 曲線係之前 shot 嘅例子（大約 frame 1085 起），用之前請改返自己嘅數。",
+          "呢個檔由 Grade9_whitepoint_wiggle_v2.nk 改名，內容一樣。"
+        ]
+      },
+      {
+        id: "ae-cornerpin",
+        name: "AE_CornerPin_to_Nuke",
+        version: "v001",
+        file: "nodes/AE_CornerPin_to_Nuke_v001.jsx",
+        copyLabel: "複製腳本",
+        copyOk: "已複製。呢個係 AE 腳本，用 File > Scripts > Run Script File… 行。",
+        note: "喺 After Effects 將 Corner Pin / CC Power Pin 轉成可以 paste 入 Nuke 嘅 CornerPin2D。",
+        about: "喺 After Effects select Corner Pin 或者 CC Power Pin，一次過轉成可以 paste 入 Nuke 嘅 CornerPin2D。",
+        steps: [
+          "AE 先開 Preferences > Scripting & Expressions > Allow Scripts to Write Files and Access Network。唔開會存唔到 file，亦 copy 唔到 clipboard。",
+          "喺 timeline select 個 Corner Pin / CC Power Pin effect。select 成個 layer 都得，會搵晒入面所有 pin。",
+          "File > Scripts > Run Script File…，揀呢個 .jsx。",
+          "佢會問 AE 第 0 格對 Nuke 第幾格，預設係 1001。",
+          "輸出會自動 copy 去 clipboard，同時存檔，並彈窗顯示。之後去 Nuke 直接 Ctrl+V。"
+        ],
+        warnings: [
+          "AE 唔行 .py，一定要用呢個 .jsx。",
+          "未喺 AE 正式試過；如果有 error，截圖交返 Nuke。"
+        ]
+      }
+    ];
+
+    const pages = {
+      game: {
+        title: "Game",
+        lead: "揀一個分類。",
+        items: [
+          { name: "一家倖存", note: "Family Survivors v0.02301 · 本地雙人家庭生存割草", href: "https://show182002.github.io/family-survivors/", action: "打開" },
+          { name: "Google Drive", note: "03_個人／Game", href: DRIVE + "1oB0O9nXTyK7mVA4k-te8YH5ZzcYA9LVw", action: "打開 Drive", ghost: true }
+        ]
+      },
+      music: {
+        title: "音樂",
+        lead: "一按就開而家可以用嘅音樂練習。",
+        items: [
+          { name: "鋼琴練習", note: "跟彈《單車》、五度圈、虛擬鍵盤／MIDI", href: "https://show182002.github.io/piano-practice/", action: "打開" },
+          { name: "Google Drive", note: "03_個人／音樂", href: DRIVE + "17l08V9kFzdN_AWU3ImD5EcwFEz8FP3sq", action: "打開 Drive", ghost: true }
+        ]
+      },
+      teaching: {
+        title: "女兒教學",
+        lead: "功課同練習資料夾。",
+        items: [
+          { name: "Google Drive", note: "而家係空", href: DRIVE + "1ViVkgywhPuvhQZgEw5hQCOQFIUxj7PmR", action: "打開 Drive", status: "空" }
+        ]
+      },
+      health: {
+        title: "Health",
+        lead: "健康習慣同提醒。",
+        items: [
+          { name: "Google Drive", note: "而家係空", href: DRIVE + "1tlltXHmY-eiILHh6fmCQInq0WHaamqjM", action: "打開 Drive", status: "空" }
+        ]
+      },
+      finance: {
+        title: "Finance",
+        lead: "記帳、預算、基本理財。檔案只喺 Drive，呢度唔複製正文。",
+        items: [
+          { name: "Google Drive", note: "03_個人／Finance", href: DRIVE + "1iBznkRyzSbghjqzWD60YbLs15uRzlQtM", action: "打開 Drive" }
+        ]
+      },
+      houdini: {
+        title: "Houdini",
+        lead: "Houdini、VEX、FX setup。",
+        items: [
+          { name: "Google Drive", note: "02_工作／Houdini · MASK、PREP、SIM", href: DRIVE + "1g79wi7Kycoo4iXFIQxk8YTCS6QcoN8G2", action: "打開 Drive" }
+        ]
+      },
+      nuke: {
+        title: "Nuke",
+        lead: "Nuke 腳本與合成。",
+        items: [
+          { name: "NODE", note: "經確認、可以複製去 Nuke 用嘅 node", go: "nukenodes", action: "進入" },
+          { name: "Google Drive", note: "02_工作／Nuke", href: DRIVE + "1S2qb7sGq46xbxqUydsSSPHy7F9A8zlSS", action: "打開 Drive", ghost: true }
+        ]
+      },
+      nukenodes: {
+        title: "NODE",
+        lead: "揀一個 node 睇說明，再複製去用。",
+        crumbs: [{ label: "Nuke", go: "nuke" }],
+        items: function () {
+          return nukeNodes.map(function (n) {
+            return { name: n.name, note: n.version + " · " + n.note, go: "nukenode:" + n.id, action: "進入" };
+          });
+        }
+      },
+      scene_gen: {
+        title: "Scene_Gen",
+        lead: "綠幕多 shot 場景同工作圖。",
+        items: [
+          { name: "Google Drive", note: "02_工作／Scene_Gen", href: DRIVE + "1cxanouhnj3vpOI5yO0vu5XCMhUDLCQQQ", action: "打開 Drive" },
+          { name: "work", note: "而家嘅工作圖", href: DRIVE + "1RsHc0FmSbUv9KkWtXT1CziJ0xEv_7uxw", action: "打開 Drive", ghost: true }
+        ]
+      },
+      gen: {
+        title: "Gen",
+        lead: "獨立 Gen 工作資料夾尚未開，等 Backup 時先建。而家嘅工作圖仍在 Scene_Gen／work。",
+        items: [
+          { name: "Scene_Gen／work", note: "暫時共用呢度", href: DRIVE + "1RsHc0FmSbUv9KkWtXT1CziJ0xEv_7uxw", action: "打開 Drive", status: "待開" }
+        ]
+      },
+      code: {
+        title: "Code",
+        lead: "獨立桌面工具之外的 code 工作檔。",
+        items: [
+          { name: "Google Drive", note: "而家係空", href: DRIVE + "1Z8C2xPD9EXVA2sOaqLF3fynYbqfB4R0s", action: "打開 Drive", status: "空" }
+        ]
+      },
+      schedule: {
+        title: "行程",
+        lead: "日常行程、接送、當日鬧鐘。",
+        items: [
+          { name: "Google Drive", note: "02_工作／Schedule，而家係空", href: DRIVE + "1BZddm0UMRITrZMViDnNDQ8cFXV-wr8Rs", action: "打開 Drive", status: "空" }
+        ]
+      },
+      tools: {
+        title: "_Tools",
+        lead: "跨領域工具發佈位。源碼以 GitHub 為正本，呢度放發佈包或連結。",
+        items: [
+          { name: "Google Drive", note: "02_工作／_Tools · PathBox、ZipToHere、WatchPyHere", href: DRIVE + "1XuI3OMw1lgWkjA1thuW5k3WuJBG5COCn", action: "打開 Drive" }
+        ]
+      },
+      tvc: {
+        title: "TVC 充電器",
+        lead: "有限期專案資料夾。",
+        items: [
+          { name: "Google Drive", note: "02_工作／_Projects／TVC_充電器", href: DRIVE + "1Stz1wltKH_yPks5pLhaas-9or9ih7iGq", action: "打開 Drive" }
+        ]
+      },
+      skills: {
+        title: "技能一覽",
+        lead: "地圖，唔抄 skill 正文。官方技能喺設定 → 技能「個人」；Drive 係備份。",
+        items: [
+          { name: "call 選單", note: "Shared · 各 bot 對話選單", href: DRIVE + "1Z6YoHjXaKZvRTv5OBFNA0gP519o77_3G", action: "打開 Drive", status: "已備份" },
+          { name: "gen call menu v0.00002", note: "Gen Bot", href: DRIVE + "16udejsCDpmjeNUKZqMuDWU1F4l9Sz8-c", action: "打開 Drive", status: "已備份" },
+          { name: "gen seq upscale v0.00001", note: "Gen Bot · 序列放大", href: DRIVE + "16udejsCDpmjeNUKZqMuDWU1F4l9Sz8-c", action: "打開 Drive", status: "已備份" },
+          { name: "VFX Interactive Light Pass", note: "Scene_Gen", href: DRIVE + "16udejsCDpmjeNUKZqMuDWU1F4l9Sz8-c", action: "打開 Drive", status: "已備份" },
+          { name: "nuke-call-menu", note: "仍在 02_工作／Nuke，尚未搬入 Skills／Nuke", href: DRIVE + "1S2qb7sGq46xbxqUydsSSPHy7F9A8zlSS", action: "打開 Drive", status: "待搬" },
+          { name: "Skills／Houdini", note: "領域資料夾已開，內容仲空", href: DRIVE + "1gpJFZGlXdW0uKp6PuQeAfNf-bOlkdGJl", action: "打開 Drive", status: "空" },
+          { name: "Skills／Nuke", note: "領域資料夾已開，內容仲空", href: DRIVE + "1nwWIFD8YQ5eRiTj1ok-OJAeqocn75pGu", action: "打開 Drive", status: "空" },
+          { name: "Skills 主庫", note: "00_核心／Skills", href: DRIVE + "1ovGvUreQlp09LUPgdKrkV21hmrVqfQ4n", action: "打開 Drive", ghost: true }
+        ]
+      }
+    };
+
+    function role() {
+      const remembered = localStorage.getItem("hp_role");
+      if (remembered === "fung") return "fung";
+      const session = sessionStorage.getItem("hp_role");
+      if (session === "fung") return "fung";
+      return "";
+    }
+
+    function setRole(next, remember) {
+      if (next === "fung" && remember) {
+        localStorage.setItem("hp_role", "fung");
+        sessionStorage.removeItem("hp_role");
+      } else if (next === "fung") {
+        sessionStorage.setItem("hp_role", "fung");
+        localStorage.removeItem("hp_role");
+      } else {
+        localStorage.removeItem("hp_role");
+        sessionStorage.removeItem("hp_role");
+      }
+    }
+
+    function buildNav() {
+      const nav = document.getElementById("sidebar-nav");
+      nav.innerHTML = "";
+      NAV.forEach(function (item) {
+        if (item.group) {
+          const g = document.createElement("div");
+          g.className = "group";
+          g.textContent = item.group;
+          nav.appendChild(g);
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.dataset.go = item.id;
+        btn.appendChild(document.createTextNode(item.name));
+        if (item.tag) {
+          const tag = document.createElement("span");
+          tag.className = "tag";
+          tag.textContent = item.tag;
+          btn.appendChild(tag);
+        }
+        btn.addEventListener("click", function () { render(item.id); });
+        nav.appendChild(btn);
+      });
+    }
+
+    function setActive(key) {
+      const root = key.indexOf("nukenode:") === 0 ? "nuke" : (key === "nukenodes" ? "nuke" : key);
+      document.querySelectorAll(".nav-item").forEach(function (el) {
+        el.classList.toggle("active", el.dataset.go === root);
+      });
+    }
+
+    function copyNodeText(text, status, okText) {
+      function ok() {
+        status.className = "form-status ok";
+        status.textContent = okText;
+      }
+      function fail() {
+        status.className = "form-status bad";
+        status.textContent = "複製唔到，請喺下面手動全選。";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(fail);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand("copy")) ok();
+          else fail();
+        } catch (e) {
+          fail();
+        }
+        document.body.removeChild(ta);
+      }
+    }
+
+    function renderNukeNode(id) {
+      const node = nukeNodes.filter(function (n) { return n.id === id; })[0];
+      if (!node) {
+        render("nukenodes");
+        return;
+      }
+      setActive("nuke");
+      document.getElementById("title").textContent = node.name;
+      document.getElementById("lead").textContent = node.version + " · " + node.note;
+      const crumbs = document.getElementById("crumbs");
+      crumbs.innerHTML = "";
+      [
+        { label: "Nuke", go: "nuke" },
+        { label: "NODE", go: "nukenodes" }
+      ].forEach(function (crumb, i) {
+        if (i) {
+          const sep = document.createElement("span");
+          sep.textContent = "›";
+          crumbs.appendChild(sep);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = crumb.label;
+        btn.addEventListener("click", function () { render(crumb.go); });
+        crumbs.appendChild(btn);
+      });
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      const panel = document.createElement("div");
+      panel.className = "form-panel";
+      const aboutH = document.createElement("div");
+      aboutH.className = "node-heading";
+      aboutH.textContent = "做咩";
+      const aboutP = document.createElement("p");
+      aboutP.className = "node-body";
+      aboutP.textContent = node.about;
+      panel.appendChild(aboutH);
+      panel.appendChild(aboutP);
+      const stepH = document.createElement("div");
+      stepH.className = "node-heading";
+      stepH.textContent = "用法";
+      panel.appendChild(stepH);
+      const ol = document.createElement("ol");
+      ol.className = "node-steps";
+      node.steps.forEach(function (step) {
+        const li = document.createElement("li");
+        li.textContent = step;
+        ol.appendChild(li);
+      });
+      panel.appendChild(ol);
+      if (node.warnings && node.warnings.length) {
+        const warnH = document.createElement("div");
+        warnH.className = "node-heading";
+        warnH.textContent = "注意";
+        panel.appendChild(warnH);
+        node.warnings.forEach(function (warn) {
+          const wp = document.createElement("p");
+          wp.className = "node-body";
+          wp.textContent = warn;
+          panel.appendChild(wp);
+        });
+      }
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "copy-btn";
+      copyBtn.textContent = node.copyLabel;
+      const status = document.createElement("div");
+      status.className = "form-status";
+      const pre = document.createElement("pre");
+      pre.className = "node-source";
+      pre.textContent = "載入緊…";
+      panel.appendChild(copyBtn);
+      panel.appendChild(status);
+      panel.appendChild(pre);
+      list.appendChild(panel);
+      fetch(node.file).then(function (res) {
+        if (!res.ok) throw new Error("missing");
+        return res.text();
+      }).then(function (src) {
+        pre.textContent = src;
+        copyBtn.addEventListener("click", function () {
+          copyNodeText(src, status, node.copyOk);
+        });
+      }).catch(function () {
+        pre.textContent = "";
+        status.className = "form-status bad";
+        status.textContent = "載入唔到呢個檔。";
+      });
+      if (location.hash !== "#nukenode:" + id) {
+        history.replaceState(null, "", "#nukenode:" + id);
+      }
+    }
+
+    function addRow(item) {
+      const row = document.createElement(item.href ? "div" : "button");
+      if (!item.href) {
+        row.type = "button";
+        row.className = "row buttony";
+      } else {
+        row.className = "row";
+      }
+      const body = document.createElement("div");
+      body.className = "body";
+      const name = document.createElement("div");
+      name.className = "name";
+      name.textContent = item.name;
+      const note = document.createElement("div");
+      note.className = "note";
+      note.textContent = item.note || "";
+      body.appendChild(name);
+      body.appendChild(note);
+      row.appendChild(body);
+      const actions = document.createElement("div");
+      actions.className = "row-actions";
+      if (item.status) {
+        const badge = document.createElement("span");
+        badge.className = "badge";
+        badge.textContent = item.status;
+        actions.appendChild(badge);
+      }
+      if (item.href) {
+        const a = document.createElement("a");
+        a.className = "btn" + (item.ghost ? " ghost" : "");
+        a.href = item.href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = item.action || "打開";
+        actions.appendChild(a);
+      } else if (item.go) {
+        const b = document.createElement("span");
+        b.className = "btn" + (item.ghost ? " ghost" : "");
+        b.textContent = item.action || "進入";
+        actions.appendChild(b);
+        row.addEventListener("click", function () { render(item.go); });
+      }
+      row.appendChild(actions);
+      return row;
+    }
+
+    function render(key) {
+      if (key && key.indexOf("nukenode:") === 0) {
+        renderNukeNode(key.slice("nukenode:".length));
+        return;
+      }
+      const page = pages[key] || pages.game;
+      const resolved = pages[key] ? key : "game";
+      setActive(resolved);
+      document.getElementById("title").textContent = page.title;
+      document.getElementById("lead").textContent = page.lead || "";
+      const crumbs = document.getElementById("crumbs");
+      crumbs.innerHTML = "";
+      (page.crumbs || []).forEach(function (crumb, i) {
+        if (i) {
+          const sep = document.createElement("span");
+          sep.textContent = "›";
+          crumbs.appendChild(sep);
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = crumb.label;
+        btn.addEventListener("click", function () { render(crumb.go); });
+        crumbs.appendChild(btn);
+      });
+      const list = document.getElementById("list");
+      list.innerHTML = "";
+      const items = typeof page.items === "function" ? page.items() : (page.items || []);
+      items.forEach(function (item) {
+        list.appendChild(addRow(item));
+      });
+      if (location.hash !== "#" + resolved) {
+        history.replaceState(null, "", "#" + resolved);
+      }
+    }
+
+    function showApp() {
+      document.getElementById("gate").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      const hash = (location.hash || "#game").slice(1);
+      render(hash || "game");
+    }
+
+    function showGate() {
+      document.getElementById("app").classList.add("hidden");
+      document.getElementById("gate").classList.remove("hidden");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const value = document.getElementById("password").value;
+      const error = document.getElementById("login-error");
+      if (value === PASSWORD) {
+        const remember = !!document.getElementById("remember-me").checked;
+        setRole("fung", remember);
+        error.textContent = "";
+        document.getElementById("password").value = "";
+        showApp();
+      } else {
+        error.textContent = "密碼不正確。";
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", function () {
+      setRole("");
+      showGate();
+    });
+
+    document.getElementById("nav-skills").addEventListener("click", function () {
+      render("skills");
+    });
+
+    buildNav();
+    if (role()) showApp();
+  </script>
+</body>
+</html>

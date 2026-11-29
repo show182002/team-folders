@@ -1,0 +1,45 @@
+set cut_paste_input [stack 0]
+version 17.0 v1
+Group {
+ inputs 2
+ name ShuffleToLayer1
+ tile_color 0x9966ffff
+ label "A.rgba → B.\[value name]"
+ selected true
+ xpos 0
+ ypos 0
+ addUserKnob {20 User l ShuffleToLayer}
+ addUserKnob {26 info l "" +STARTLINE T "B = 主 stream，A = rgba 來源\nchannel 名 = 呢個 node 嘅名\n生出嚟嘅 Shuffle 用自動名，唔會 overwrite"}
+ addUserKnob {22 doit l "只加 channel" T "import re\ng = nuke.thisNode()\nlname = re.sub(r'\[^A-Za-z0-9_\]', '_', g.name())\nif lname\[0\].isdigit():\n    lname = '_' + lname\ncomps = \['red', 'green', 'blue', 'alpha'\]\nchans = \[lname + '.' + c for c in comps\]\nnuke.Layer(lname, chans)\nwith g:\n    c = nuke.toNode('Copy_rgb')\n    for i, ch in enumerate(comps):\n        c\['from%d' % i\].setValue('rgba.' + ch)\n        c\['to%d' % i\].setValue(chans\[i\])\ng\['layer_name'\].setValue(lname)\nnuke.message('完成：A.rgba → B.' + lname)" +STARTLINE}
+ addUserKnob {22 doit_shuf l "加 channel + 生 Shuffle" T "import re\ng = nuke.thisNode()\nlname = re.sub(r'\[^A-Za-z0-9_\]', '_', g.name())\nif lname\[0\].isdigit():\n    lname = '_' + lname\ncomps = \['red', 'green', 'blue', 'alpha'\]\nchans = \[lname + '.' + c for c in comps\]\nnuke.Layer(lname, chans)\nwith g:\n    c = nuke.toNode('Copy_rgb')\n    for i, ch in enumerate(comps):\n        c\['from%d' % i\].setValue('rgba.' + ch)\n        c\['to%d' % i\].setValue(chans\[i\])\ng\['layer_name'\].setValue(lname)\nwith g.parent():\n    for n in nuke.selectedNodes():\n        n.setSelected(False)\n    s = nuke.nodes.Shuffle2(inputs=\[g\])\n    try:\n        s\['in1'\].setValue(lname)\n        s\['out1'\].setValue('rgba')\n    except Exception:\n        pass\n    try:\n        s\['mappings'\].setValue(\[(0, chans\[i\], 'rgba.' + comps\[i\]) for i in range(4)\])\n    except Exception:\n        pass\n    s\['label'\].setValue(lname)\n    s\['tile_color'\].setValue(0x9966ffff)\n    s.setXYpos(g.xpos(), g.ypos() + 80)\n    s.setSelected(True)\nnuke.message('完成：A.rgba → B.' + lname + '\\n已生 ' + s.name() + ' 拆返出嚟')"}
+ addUserKnob {1 layer_name l "目前 channel" +DISABLED}
+}
+ Input {
+  inputs 0
+  name A
+  label "rgba 來源"
+  xpos 180
+  ypos -100
+  number 1
+ }
+ Input {
+  inputs 0
+  name B
+  label "主 stream"
+  xpos 0
+  ypos -100
+ }
+ Copy {
+  inputs 2
+  from0 -rgba.alpha
+  to0 -rgba.alpha
+  name Copy_rgb
+  xpos 0
+  ypos 0
+ }
+ Output {
+  name Output1
+  xpos 0
+  ypos 100
+ }
+end_group
