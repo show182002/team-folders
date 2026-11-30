@@ -271,6 +271,7 @@
     .node-steps { padding-left: 18px; }
     .copy-btn { margin-top: 18px; height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-weight: 600; }
     .copy-btn:hover { background: var(--accent-hover); }
+    a.copy-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
     .form-status { margin-top: 10px; font-size: 13px; color: var(--muted); min-height: 18px; }
     .form-status.ok { color: var(--ok); }
     .form-status.bad { color: var(--danger); }
@@ -449,6 +450,25 @@
         warnings: [
           "AE 唔行 .py，一定要用呢個 .jsx。",
           "未喺 AE 正式試過；如果有 error，截圖交返 Nuke。"
+        ]
+      },
+      {
+        id: "stop-nuke",
+        name: "Stop Nuke",
+        version: "v002",
+        href: "https://drive.google.com/file/d/1qwOpIu9m1rjmU1BuEwJH_EufedsaQdaf/view?usp=drivesdk",
+        downloadLabel: "下載 zip",
+        note: "Windows exe（zip 下載）：強制關晒所有 Nuke。",
+        about: "一直浮喺最頂嘅細視窗，只有一粒橙色 STOP NUKE 大掣。Nuke hang 機、食晒 RAM 嗰陣，一撳就強制關晒所有 Nuke，亦會顯示開緊幾多個 Nuke 同用咗幾多 RAM。",
+        steps: [
+          "下載 zip，解壓之後開 exe。",
+          "全域快捷鍵 Ctrl+Alt+K 都可以強制關。",
+          "最小化會留喺 taskbar。",
+          "行一次 install_autostart_v002.bat，之後開機就會自動開。"
+        ],
+        warnings: [
+          "exe 冇數碼簽名，SmartScreen 或 Bitdefender 可能會擋，要撳「仍要執行」，或者加入例外。",
+          "強制關會唔儲存，未 save 嘅嘢會冧。"
         ]
       }
     ];
@@ -758,32 +778,43 @@
           panel.appendChild(wp);
         });
       }
-      const copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.className = "copy-btn";
-      copyBtn.textContent = node.copyLabel;
-      const status = document.createElement("div");
-      status.className = "form-status";
-      const pre = document.createElement("pre");
-      pre.className = "node-source";
-      pre.textContent = "載入緊…";
-      panel.appendChild(copyBtn);
-      panel.appendChild(status);
-      panel.appendChild(pre);
-      list.appendChild(panel);
-      fetch(node.file).then(function (res) {
-        if (!res.ok) throw new Error("missing");
-        return res.text();
-      }).then(function (src) {
-        pre.textContent = src;
-        copyBtn.addEventListener("click", function () {
-          copyNodeText(src, status, node.copyOk);
+      if (node.href) {
+        const dl = document.createElement("a");
+        dl.className = "copy-btn";
+        dl.href = node.href;
+        dl.target = "_blank";
+        dl.rel = "noopener noreferrer";
+        dl.textContent = node.downloadLabel || "下載";
+        panel.appendChild(dl);
+        list.appendChild(panel);
+      } else {
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "copy-btn";
+        copyBtn.textContent = node.copyLabel;
+        const status = document.createElement("div");
+        status.className = "form-status";
+        const pre = document.createElement("pre");
+        pre.className = "node-source";
+        pre.textContent = "載入緊…";
+        panel.appendChild(copyBtn);
+        panel.appendChild(status);
+        panel.appendChild(pre);
+        list.appendChild(panel);
+        fetch(node.file).then(function (res) {
+          if (!res.ok) throw new Error("missing");
+          return res.text();
+        }).then(function (src) {
+          pre.textContent = src;
+          copyBtn.addEventListener("click", function () {
+            copyNodeText(src, status, node.copyOk);
+          });
+        }).catch(function () {
+          pre.textContent = "";
+          status.className = "form-status bad";
+          status.textContent = "載入唔到呢個檔。";
         });
-      }).catch(function () {
-        pre.textContent = "";
-        status.className = "form-status bad";
-        status.textContent = "載入唔到呢個檔。";
-      });
+      }
       if (location.hash !== "#nukenode:" + id) {
         history.replaceState(null, "", "#nukenode:" + id);
       }
